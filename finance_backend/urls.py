@@ -17,14 +17,18 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from django.http import HttpResponse
+
+# Main page ke liye ek chhota sa Welcome Message
+def home(request):
+    return HttpResponse("<h1>Welcome to Finance Backend API 🚀</h1><p>API is live. Use Postman to access /api/ endpoints or go to <a href='/admin/'>/admin/</a></p>")
 
 urlpatterns = [
+    # Naya rasta main empty page ke liye
+    path('', home, name='home'), 
+    
     path('admin/', admin.site.urls),
-    
-    # Hamari banayi hui records aur dashboard ki APIs
     path('api/', include('api.urls')),
-    
-    # Login karke Token lene ka rasta
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
